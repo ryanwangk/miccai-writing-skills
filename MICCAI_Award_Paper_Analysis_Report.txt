@@ -1,0 +1,753 @@
+================================================================================
+MICCAI AWARD PAPER WRITING BEST PRACTICES — COMPREHENSIVE ANALYSIS REPORT
+================================================================================
+Synthesized from 16 MICCAI 2024–2025 Best Paper, Honorable Mention, and
+Young Scientist Award papers. All papers were downloaded and read in full.
+
+PAPERS ANALYZED
+---------------
+2025 Best Paper:
+  [BP1]  MetaSeg / Fit Pixels, Get Labels (Vyas et al., Rice University)
+  [BP2]  MF-ElastoNet / Multifrequency NN Wave Inversion (Bustin et al., Charité)
+  [BP3]  R-Super / Learning Segmentation from Radiology Reports (Bassi et al., JHU)
+
+2025 Young Scientist Award:
+  [YS1]  Reverse Imaging for Cardiac MRI Segmentation (Zhao et al., TU Delft)
+  [YS2]  OsteoOpt: Bayesian Optimization for Mandibular Reconstruction (Aftabi et al., UBC)
+  [YS3]  CardiacFlow: 3D+t Four-Chamber Shape Generation (Ma et al., Imperial)
+  [YS4]  SurgTPGS: Semantic 3D Surgical Scene Understanding (Huang et al., CUHK)
+  [YS5]  CRL: Concept-Driven Logical Rules for Medical Image Classification (Gao et al., Fudan)
+
+2024 Best Paper:
+  [BP4]  RoCoSDF: Neural SDF for Freehand 3D Ultrasound (Chen et al., ShanghaiTech)
+
+2024 Honorable Mentions:
+  [HM1]  LighTDiff: Low-Light Enhancement for Surgical Endoscopy (Chen et al., U Sydney)
+  [HM2]  ORacle: Large VLMs for OR Domain Modeling (Özsoy et al., TU Munich)
+
+2024 Young Scientist Award:
+  [YS6]  ProstNFound: Foundation Models for Prostate Cancer Detection (Wilson et al., Queens)
+  [YS7]  MetaAD: Metabolism-Aware Anomaly Detection in PET (Huang et al., ShanghaiTech)
+  [YS8]  UnWave-Net: Unrolled Wavelet Network for Compton Tomography (Ayad et al., CY Cergy)
+  [YS9]  WsiCaption: Pathology Report Generation from WSIs (Chen et al., Westlake)
+  [YS10] OA-BreaCR: Ordinal Learning for Breast Cancer Prediction (Wang et al., NKI)
+
+================================================================================
+SECTION 1: ABSTRACT
+================================================================================
+
+OBSERVED STRUCTURE (universal across all 16 papers):
+  Sentence 1–2: Clinical/practical problem or domain motivation
+  Sentence 3:   Specific limitation of existing methods (technical or access gap)
+  Sentence 4–5: Proposed method — named + core mechanism
+  Sentence 6:   Best quantitative result with concrete number
+  Sentence 7:   Broader positioning or future impact statement
+
+LENGTH: 150–230 words. MICCAI enforces strict limits; abstracts are lean.
+
+OPENING SENTENCE PATTERNS (exact examples from papers):
+  "Tumor segmentation in CT scans is key for diagnosis, surgery, and prognosis,
+   yet segmentation masks are scarce because their creation requires time and
+   expertise." [R-Super, BP3]
+
+  "Mandibular reconstruction is crucial after oral tumor resection, yet current
+   methods rely on premorbid geometric approximations and struggle with achieving
+   reliable donor-native bone union." [OsteoOpt, YS2]
+
+  "Pretrained segmentation models for cardiac magnetic resonance imaging (MRI)
+   struggle to generalize across different imaging sequences due to significant
+   variations in image contrast." [Reverse Imaging, YS1]
+
+  "Magnetic Resonance Elastography (MRE) is a non-invasive imaging modality
+   quantifying soft tissue stiffness." [MF-ElastoNet, BP2]
+
+  "The pursuit of decision safety in clinical applications highlights the
+   potential of transparent methods in medical imaging." [CRL, YS5]
+
+KEY RULES:
+  1. Every paper names its method in the abstract. All 16 use a distinct acronym
+     or title-case name: MetaSeg, MF-ElastoNet, R-Super, Reverse Imaging,
+     OsteoOpt, CardiacFlow, SurgTPGS, CRL, RoCoSDF, LighTDiff, ORacle,
+     ProstNFound, MetaAD, UnWave-Net, WsiCaption, OA-BreaCR.
+
+  2. Physics-intensive papers (MF-ElastoNet, UnWave-Net, Reverse Imaging) include
+     the core physics framing in the abstract without equations.
+
+  3. Quantitative claims are specific:
+     - "up to 329% improvement compared to standard surgical practice" [OsteoOpt]
+     - "F1 Score increased by up to 16%" [R-Super]
+     - "90% fewer parameters" [MetaSeg]
+     - "16% reduction in geometric errors in 3D shape completion" [CardiacFlow]
+     - "Dice coefficient of up to 0.76" [OsteoOpt]
+
+  4. Keywords section: All 16 papers include 3–5 keywords after the abstract.
+     Format: Keywords: Term · Term · Term
+
+  5. Code links in abstract: R-Super, MetaSeg, CardiacFlow, SurgTPGS, CRL, OsteoOpt
+     all include GitHub URLs directly in the abstract. This is a strong signal of
+     reproducibility commitment and is increasingly expected.
+
+COMMON MISTAKES TO AVOID:
+  - "Deep learning has achieved remarkable success..." (opens 0 of 16 papers)
+  - Passive voice in the key contribution sentence: "A method is proposed..."
+    → All 16 use active voice: "we propose," "we introduce," "we present"
+  - Overpromising: "we solve X" when X is incompletely addressed
+  - Missing the specific number — all 16 abstracts contain at least one
+
+================================================================================
+SECTION 2: INTRODUCTION
+================================================================================
+
+UNIVERSAL 5–7 PARAGRAPH ARC:
+  Para 1:   Domain context — clinical task, why it matters, who is affected
+  Para 2:   What prior work has achieved (organized by approach category)
+  Para 3:   Specific failure modes of prior work (concrete, technical)
+  Para 4:   The exact gap your work fills (one sentence, quotable)
+  Para 5:   "In this work/paper, we propose [METHOD NAME]..."
+  Para 6:   Detailed contributions list (bulleted or numbered)
+  [Para 7:] Optional overview paragraph or paper organization sentence
+
+CLINICAL GROUNDING (Para 1 patterns):
+  All 16 papers open with clinical relevance, not algorithmic motivation.
+  Specific patterns:
+  - Disease prevalence: "The American Cancer Society estimates that about 59,660
+    new cases of oral cavity and oropharyngeal cancer will be diagnosed in the
+    U.S. in 2025" [OsteoOpt]
+  - Clinical bottleneck: "Creating voxel-wise segmentation masks is time-consuming
+    and expensive. Thus, most public CT datasets have less than 100 tumor masks"
+    [R-Super]
+  - Clinical risk: "Low-light conditions in endoscopy complicate surgery due to
+    poor illumination, making it challenging for surgeons to observe tissue
+    structures" [LighTDiff]
+  - Regulatory/trust: "The high standards of trust and accountability required
+    in healthcare have spurred growing interest in transparent models, where
+    'explainability' and 'logic' have been emphasized as two aspects by the FDA
+    principles" [CRL]
+
+PRIOR WORK ORGANIZATION (Para 2 patterns):
+  6 of 16 papers explicitly categorize prior work:
+  - UnWaveNet: "two main categories emerged: Post-processing methods...
+    Conversely, unrolling networks..."
+  - SurgTPGS: Three categories: "VLM...3D reconstruction...segmentation
+    separately"
+  - MF-ElastoNet: "classical inversion methods...neural network-based methods"
+
+  10 of 16 weave citations into narrative without formal categorization.
+  Both approaches are acceptable. Category-based is stronger when your work
+  sits at the intersection of multiple research threads.
+
+GAP IDENTIFICATION (Para 3–4 patterns, exact quotes):
+  "Many of these machine learning-based methods rely on multifrequency
+  acquisitions to stabilize the inversion process but are trained assuming
+  single-frequency input data. Such an approach may not fully leverage the
+  information available in multifrequency data." [MF-ElastoNet]
+
+  "However, current 3D surgical scene reconstruction methods lack
+  language-aligned anatomical understanding, critically limiting their
+  ability to interpret clinician intents." [SurgTPGS]
+
+  "these models often suffer from concept leakage, where unintended information
+  within soft concept representations undermines both interpretability and
+  generalizability." [CRL]
+
+  "However, this requires a large amount of 3D WHS data, which are not always
+  available due to data regulation issues and the expensive cost of image
+  acquisition and annotation." [CardiacFlow]
+
+  "Prior methods require data from new sequences in order to learn the
+  disentangling, and, importantly, the extracted content or style is barely
+  interpretable." [Reverse Imaging]
+
+CONTRIBUTION LIST FORMAT:
+  Bullet styles observed:
+  - Dash (–): CardiacFlow, SurgTPGS, OsteoOpt, Reverse Imaging [most common]
+  - Bullet (•): CRL, MetaSeg
+  - Numbered (1, 2, 3): R-Super, LighTDiff, ProstNFound
+  - In-text (i), (ii), (iii): OsteoOpt [also used in body text]
+
+  All begin contributions with an ACTION VERB (never a passive construction):
+  We propose / We introduce / We present / We develop / We validate /
+  We demonstrate / We curate / We achieve / We show / We evaluate
+
+  Count: 2–5 contributions, with median = 3. Papers with >5 contributions
+  tend to feel unfocused. SurgTPGS has 5, which is the observed maximum.
+
+  STRONG contribution bullets (exact text from papers):
+  "We introduce a latent rectified flow to generate synthetic 3D shapes of four
+  cardiac chambers, learned from a limited number of 3D WHS data via flow
+  matching. Such data augmentation significantly improves the performance of
+  3D shape completion." [CardiacFlow]
+
+  "We propose CRL, a novel framework that learns Boolean logical rules from
+  binary visual concepts to model concept correlations, while mitigating the
+  issue of concept leakage." [CRL]
+
+  "We propose an interpretable cross-sequence translation framework for cardiac
+  MRI, which explicitly formulates the translation as applying MRI physics
+  forward models to estimated tissue spin properties (i.e. PD, T1 and T2)."
+  [Reverse Imaging]
+
+  WEAK contribution bullets (patterns seen in rejected papers, avoid these):
+  "We achieve state-of-the-art performance on multiple benchmarks."
+  "We propose a novel architecture for the task."
+  "Extensive experiments demonstrate the effectiveness of our method."
+
+HYPOTHESIZE PATTERN (engineering/clinical papers):
+  OsteoOpt explicitly states: "We hypothesize that our automated optimization
+  can significantly improve bone union likelihood." This move signals a
+  science-driven rather than demo-driven contribution, and is appropriate for
+  papers that test a clinical or biomechanical hypothesis.
+
+================================================================================
+SECTION 3: RELATED WORK
+================================================================================
+
+PLACEMENT OPTIONS (both observed in award papers):
+  Option A — Integrated into Introduction (10 of 16 papers):
+    Citations woven into gap-identification narrative. Used when work touches
+    a single prior-work cluster. Examples: CRL, CardiacFlow, Reverse Imaging,
+    R-Super, MetaSeg, RoCoSDF.
+
+  Option B — Separate section (6 of 16 papers):
+    Dedicated "Related Work" or "Introduction and Related Works" section.
+    Examples: UnWaveNet ("Introduction and Related Works" merged), SurgTPGS,
+    LighTDiff, ORacle, OA-BreaCR.
+
+CATEGORY-BASED ORGANIZATION (when separate section is used):
+  Pattern from UnWaveNet (award-winning):
+  "With deep learning's success in CT [refs] and MRI [refs] reconstruction,
+  two main categories emerged: Post-processing methods like FBPConvNet [ref]
+  and DuDoTrans [ref] treat reconstruction as a denoising task. While effective
+  in addressing artifacts, they often struggle with global information recovery
+  from sparse data. Conversely, unrolling networks have emerged as an enticing
+  technique for image reconstruction [refs], treating it as an optimization
+  task..."
+
+  The structure: Category name → what it achieves → why it fails → next category
+
+DISTINGUISHING SENTENCE FORMULA (must appear at end of each category):
+  "However, [prior work] [specific failure] due to [technical reason]."
+
+  Examples:
+  "While these methods are trained assuming single-frequency input data,
+  such an approach may not fully leverage the information available in
+  multifrequency data." [MF-ElastoNet]
+
+  "However, such strategies require data from new sequences in order to learn
+  the disentangling, and, importantly, the extracted content or style is barely
+  interpretable." [Reverse Imaging]
+
+  "While surgical VLM and segmentation networks remain confined to 2D frames,
+  failing at the spatial level in 3D scenes." [SurgTPGS]
+
+CITATION DENSITY: 3–6 citations per category cluster is optimal.
+  Less than 3 suggests sparse literature review.
+  More than 8 in a single sentence reads as a citation dump.
+
+ABSOLUTELY BANNED PHRASES (appear in 0 of 16 award papers):
+  "to the best of our knowledge" — just state the claim
+  "extensive experiments show" — state what they show specifically
+  "recently" (without a year) — use "Chen et al. (2023)"
+  "various methods have been proposed" — name the actual approach types
+
+================================================================================
+SECTION 4: METHOD SECTION
+================================================================================
+
+NAMING CONVENTIONS:
+  "Method" alone: MF-ElastoNet, CardiacFlow, Reverse Imaging, UnWaveNet
+  "Methods and Materials": OsteoOpt (clinical trial vocabulary)
+  "Methodology": SurgTPGS, CRL
+  "Method" + subsections numbered as 2.1, 2.2, etc.: universal
+
+ARCHITECTURE FIGURE:
+  All 16 papers contain an architecture overview diagram as Figure 1 or 2.
+  Figure must show: input → processing modules → output.
+  Labels in figure must exactly match subsection names in the text.
+  Referenced in the FIRST PARAGRAPH of the method section.
+
+  Figure caption patterns (both observed):
+  - Short + descriptive: "Fig. 1. Overview of SurgTPGS. We first extract...
+    SurgTPGS supports real-time semantic 3D query and novel-view rendering
+    simultaneously."
+  - Step-by-step: "Fig. 1. The procedure of 3D+t cardiac shape completion.
+    (a) An autoencoder is trained... (b) A LRF is learned... (c) A LC-U-Net
+    is trained... (d) The trained LC-U-Net is applied..."
+
+MOTIVATE BEFORE DESCRIBE (universal rule):
+  9 of 9 papers where this was checkable follow: state the problem the
+  component solves BEFORE describing how it solves it.
+
+  "Direct CSG operation on SDFs leads to rough local surfaces. To address
+  this, we introduce a refinement network f_opt..." [RoCoSDF]
+
+  "Instead of learning high-dimensional distributions, FM can be performed
+  efficiently in a latent space. As shown in Fig. 1-a,b, we train an
+  autoencoder..." [CardiacFlow]
+
+  "To account for the dynamic nature of surgical scenes, we propose
+  semantic-aware deformation tracking..." [SurgTPGS]
+
+MATHEMATICAL NOTATION RULES:
+  - Every equation is numbered: (1), (2), (3), etc.
+  - Every variable defined the first time it appears in the equation text
+  - Bold notation for vectors/matrices (x, y, A)
+  - Loss function named with L subscript (L_sdf, L_vol, L_RS)
+  - Physics/domain papers list all equations from first principles before
+    proposing their method (UnWaveNet shows the gradient descent iteration
+    as Eq. 4, then the learned variant as Eq. 5, then their architecture)
+
+SPECIALIZED METHOD SECTION PATTERNS:
+  For physics-driven methods (MF-ElastoNet, Reverse Imaging, UnWaveNet):
+    - Subsection 2.1: Related Theories / Mathematical Background
+    - Subsection 2.2: Proposed Method
+    This pattern explicitly separates existing math from novel contributions.
+
+  For optimization/surgical planning papers (OsteoOpt):
+    - Workflow figure precedes method equations
+    - Cost functions get their own subsection
+    - Ablation/sensitivity analysis mentioned in Method, not just Experiments
+
+  For VLM/LLM-based papers (R-Super, ORacle):
+    - Preliminary LLM/VLM described before integration strategy
+    - Loss functions that interface with language outputs need extra notation
+
+FORESHADOW ABLATION:
+  Method components that appear in the ablation table MUST be named in
+  the Method section. CardiacFlow names all three ablation components
+  (PGK encoding, Learnable Initial Values, Beta Sampling) in Method Sec.
+  2.3 before they appear in the ablation Figure 6.
+
+================================================================================
+SECTION 5: EXPERIMENTS — QUANTITATIVE RESULTS
+================================================================================
+
+TABLE STRUCTURE (universal pattern across all 16 papers):
+  Columns: Dataset | Method | Metric1 | Metric2 | ... | MetricN
+  Best result per column: BOLD
+  Second best: Underlined (observed in CRL, SurgTPGS, UnWaveNet)
+  Statistical significance markers: * or † (Reverse Imaging, CardiacFlow, R-Super)
+
+METRIC DIVERSITY (all award papers use 2+ metric types):
+
+  Quality metrics (always present):
+    Segmentation: Dice/DSC, HD95, NSD
+    Reconstruction: PSNR, SSIM
+    Detection: AUC, F1, Sensitivity, Specificity
+    Generation: FID, cycle-DSC, vFID
+
+  Efficiency metrics (present in 8 of 16 papers):
+    FPS (SurgTPGS, LighTDiff), inference time ms (UnWaveNet),
+    parameters M (MetaSeg, LighTDiff, UnWaveNet), memory GB (UnWaveNet),
+    training time (SurgTPGS — 4 minutes vs 8–26 hours for baselines)
+
+  Clinical metrics (present in 5 of 16 papers):
+    Sensitivity at fixed specificity (ProstNFound: "90% sensitivity at 40%
+    specificity"), operating point metrics (OA-BreaCR: C-index), bone union
+    likelihood % (OsteoOpt: "329% improvement in predicted bone union")
+
+  Downstream task metrics (present in 4 of 16 papers):
+    LighTDiff: segmentation mIoU/Dice after low-light enhancement
+    WsiCaption: subtyping F1 from generated reports
+    R-Super: both segmentation DSC and detection F1
+
+STATISTICAL SIGNIFICANCE:
+  p-values appear in: RoCoSDF (p<0.01), Reverse Imaging (p<0.05),
+  CardiacFlow (t-test p<0.05), R-Super (paired permutation + DeLong's test)
+  Without p-values, state mean ± std at minimum.
+
+MULTI-DATASET VALIDATION:
+  All 16 papers validate on ≥2 datasets or conditions.
+  Minimum observed: 2 datasets. Maximum: 5 centers/hospitals (ProstNFound).
+  OsteoOpt validates on 3 defect types (B, S, RB) + 1 patient-specific case.
+  R-Super validates internally (UCSF-Test) and externally (JHH-Test, unseen hospital).
+
+IMPROVEMENTS AS PERCENTAGES:
+  "16.2% reduction in geometric errors in terms of HD95" [CardiacFlow]
+  "up to 329% improvement compared to the standard surgical practice" [OsteoOpt]
+  "speedups of 1.36× and 1.31×" [UnWaveNet]
+  "F1 Score increased by up to 16%" [R-Super]
+  "27% improvement over UNSR in MAD" [RoCoSDF]
+
+  NEVER: "our method outperforms all baselines"
+  ALWAYS: "our method outperforms [specific baseline] by [specific %, number] in [specific metric]"
+
+BASELINE REQUIREMENTS:
+  1. Simple / classical baseline (TV regularization in UnWaveNet, pseudo-inverse,
+     hard-CBM in CRL, standard segmentation without reports in R-Super)
+  2. Prior SOTA on the specific task
+  3. For foundation model papers: fine-tuned FM baseline (must beat directly)
+  4. For efficiency papers: method with comparable quality but worse efficiency
+
+================================================================================
+SECTION 6: EXPERIMENTS — QUALITATIVE RESULTS
+================================================================================
+
+UNIVERSAL FIGURE STRUCTURE (all 16 papers follow this):
+  Grid layout: rows = methods, columns = example cases
+
+  Row 1: Input image / raw data
+  Row 2+: Competing method outputs
+  Last row: Proposed method output
+  Optional: Ground truth row (when available)
+
+  CholecSeg8K qualitative (SurgTPGS): GT & Query Texts | LangSplat |
+  OpenGaussian | DGD | Ours
+
+  CST qualitative (UnWaveNet): Ground Truth | TV | U-Net | DuDoTrans |
+  LPD | LEARN | RegFormer | UnWave-Net (ours) — PSNR/SSIM overlaid
+
+  Cardiac qualitative (Reverse Imaging): Image | Baseline | BayeSeg |
+  RI-T2S | RI-Aug. — showing segmentation contours
+
+ERROR VISUALIZATION:
+  11 of 16 papers include quantitative overlays on qualitative figures:
+  - Error heatmaps (blue=small, red=large): RoCoSDF, LighTDiff
+  - PSNR/SSIM numbers overlaid on images: UnWaveNet, LighTDiff
+  - Bone formation prediction vs CT imaging (color overlay): OsteoOpt
+  - PCA visualization of semantic features: MetaSeg
+
+  Papers without error heatmaps compensate with segmentation contour overlays
+  on multiple challenging cases (Reverse Imaging Fig. 4, CRL Fig. 3).
+
+FAILURE / CHALLENGING CASE REQUIREMENT:
+  12 of 16 papers explicitly show challenging cases:
+  - Reverse Imaging shows "dark blood" MOLLI images (LL-#2-#5) where baseline
+    fails completely
+  - UnWaveNet: cropped region highlights "superior artifact suppression"
+    over RegFormer in lung and aorta regions
+  - R-Super: JHH-Test is described as "out-of-distribution" — the hardest case
+  - MetaSeg acknowledges "2–6% Dice drop under rotation" as limitation
+  - OsteoOpt shows discrepancy between prediction and imaging data with
+    explicit Dice coefficient for validation
+
+FIGURE CAPTION STANDARDS:
+  The figure caption must be self-contained. Reviewer should understand
+  the figure without reading surrounding text.
+
+  STRONG example [SurgTPGS]:
+  "Fig. 3. Qualitative result on CholecSeg8K [5] and EndoVis18 [1] dataset.
+  We demonstrate the results of LangSplat [18], OpenGaussian [24], and ours
+  with CAT-Seg [3] as VLM. Our method shows more consistent and precise
+  segmentation."
+
+  STRONG example [CardiacFlow]:
+  "Fig. 5. Qualitative results for (a) 3D shape completion, (b) 3D+t shape
+  completion, (c) 3D shape generation, and (d) 3D+t shape generation."
+
+  STRONG example [UnWaveNet]:
+  "Fig. 3. Visual comparison with noisy data and K=100. The cropped region
+  highlights the superior artifact suppression of our UnWave-Net compared
+  to RegFormer."
+
+  WEAK (avoid): "Fig. 3. Qualitative results on the test dataset."
+
+NUMBER OF EXAMPLES: 3–5 examples per comparison figure is standard.
+  Minimum: 2 (CardiacFlow shows 1 completion + 1 generation example)
+  Maximum: 7 (SurgTPGS shows 5 CholecSeg8K + 2 EndoVis18 sequences)
+
+================================================================================
+SECTION 7: ABLATION STUDY
+================================================================================
+
+TABLE STRUCTURE (observed in all 16 papers with ablation):
+  Removes components one-at-a-time from the full model:
+  Full model → w/o Component A → w/o Component B → w/o Component C
+  OR: Adds components one-at-a-time to a base model.
+
+  SurgTPGS ablation (2x2 factorial):
+  Semantic-Aware Deformation | Region-Aware Smoothness | mIoU | PSNR
+  ✗                         | ✗                       | 79.43 | 18.72
+  ✓                         | ✗                       | 78.96 | 20.54
+  ✗                         | ✓                       | 78.85 | 19.38
+  ✓                         | ✓ (Full)                | 79.06 | 24.06
+
+  CardiacFlow ablation (visual):
+  Shows four-chamber volume curves over 50 frames for:
+  Full | w/o PGK encoding (vFID: 12.61) | w/o learnable initial (vFID: 106.31)
+  | w/o Beta sampling (vFID: 529.55)
+
+COMPONENT-CONTRIBUTION MAPPING (critical rule):
+  Every contribution bullet in Introduction → one ablation row.
+  Every ablation row → one contribution bullet.
+  Mismatch = weakness. All award papers maintain this 1:1 mapping.
+
+DESIGN CHOICE TESTING (beyond binary ablation):
+  6 of 16 papers include alternative design tests:
+  - UnWaveNet: Fig. 4 sweeps over T=4,8,12,16,20,24,30 iterations
+  - CardiacFlow: Fig. 3 sweeps over 0%,25%,50%,75%,100% synthetic data ratio
+  - MetaSeg: tests 4 initialization strategies (random, image-only meta, etc.)
+  - CRL: hyperparameter λ ablation for rule complexity control
+
+ABLATION VISUALIZATION:
+  Beyond tables, 6 papers add ablation figures:
+  - Convergence curves over training iterations (MetaSeg Fig. 2, UnWaveNet Fig. 4)
+  - Volume distribution comparison over time frames (CardiacFlow Fig. 6)
+  - Parallel coordinate plot of optimization trajectories (OsteoOpt Fig. 2)
+  - Side-by-side rendered features (SurgTPGS Fig. 4)
+
+================================================================================
+SECTION 8: DISCUSSION / RESULTS AND DISCUSSION
+================================================================================
+
+OPTIONAL SECTION (present in 5 of 16 papers):
+  OsteoOpt: "Results and Discussion" combined
+  UnWaveNet: Separate "Efficiency comparison" subsection within experiments
+  CRL: Separate "Model generalizability analysis" and "Model interpretability
+       analysis" subsections
+  Reverse Imaging: "Results and Discussion" section named
+
+WHEN TO USE A DISCUSSION SECTION:
+  Use when your results require interpretation that goes beyond what tables
+  and figures show:
+  - Explaining counterintuitive results (OsteoOpt: "lower improvement in RB may
+    result from extensive resection and significant muscle loss")
+  - Acknowledging where your method underperforms (Reverse Imaging: "RI-T2S
+    shows performance drop in GRE dataset because short TE minimizes T2 weighting")
+  - Connecting numerical results to clinical meaning (OA-BreaCR links C-index
+    improvements to screening implications)
+
+LIMITATION ACKNOWLEDGMENT:
+  12 of 16 papers acknowledge limitations explicitly:
+  - UnWaveNet: "our approach inherits the inherent drawback of deep unrolled
+    networks, particularly in terms of prolonged training time"
+  - MetaSeg: "2%–6% Dice drop under rotation, sensitivity to spatial alignment
+    acknowledged"
+  - OsteoOpt: "larger datasets are needed for broader confirmation. To date,
+    the approach has been tested in a single patient because obtaining
+    longitudinal imaging at 5 days and 1 year post-surgery is challenging"
+  - Reverse Imaging: "Reverse Imaging does not provide precise spin property
+    estimation" — explicitly acknowledged as a design trade-off
+
+================================================================================
+SECTION 9: CONCLUSION
+================================================================================
+
+LENGTH: 80–160 words (shorter than intro, no new information).
+  Shortest: CRL (~80 words), longest: UnWaveNet (~130 words).
+
+TEMPLATE (used across all 16 papers with minor variation):
+  Sentence 1:   Restate core contribution in DIFFERENT words from abstract
+  Sentence 2:   Best quantitative result (specific number)
+  Sentence 3:   The underlying mechanism that makes it work
+  Sentence 4–5: Future work — concrete directions (not "we will explore")
+  Sentence 6:   Clinical impact / broader applicability statement
+
+EXACT CONCLUSION SENTENCES (best examples from award papers):
+
+  "R-Super transforms radiology reports into supervision for segmentation,
+  allowing us to scale segmentation AI by leveraging the vast amount of
+  CT–Report pairs in hospitals and upcoming public datasets — when few or
+  many masks are available." [R-Super]
+
+  "We introduced Reverse Imaging, a novel physics-grounded approach for
+  cross-sequence generalization in cardiac MRI segmentation. [...] This
+  approach offers a new paradigm for improving cardiac MRI segmentation
+  generalizability, with potential applications to broader medical imaging
+  tasks where domain shifts pose a significant challenge." [Reverse Imaging]
+
+  "MF-ElastoNet expands on existing neural network-based inversion methods
+  toward their use in research and clinical applications. [...] further
+  developments may include the calculation of other mechanical parameters,
+  such as the penetration rate, the incorporation of heterogeneity within
+  training patches, and uncertainty quantification." [MF-ElastoNet]
+
+  "SurgTPGS represents a significant advancement in understanding 3D surgical
+  scenes. [...] SurgTPGS can revolutionize robot-assisted surgery by enabling
+  robots to better understand and interact with the surgical environment,
+  leading to more precise and safer robot-assisted surgery procedures."
+  [SurgTPGS]
+
+WHAT TO AVOID IN CONCLUSION:
+  - New results not in the paper
+  - "We believe" or "we hope" (use concrete statements)
+  - Repeating the abstract verbatim
+  - More than 2 sentences of future work
+  - Ending with a methods description
+
+================================================================================
+SECTION 10: CROSS-CUTTING PATTERNS
+================================================================================
+
+PATTERN 1 — PHYSICS INTEGRATION
+  5 of 16 papers integrate physics directly into their approach:
+  MF-ElastoNet (viscoelastic material model), Reverse Imaging (MRI signal
+  equations), UnWaveNet (Radon transform), OsteoOpt (bone remodeling algorithm,
+  finite element simulation), CardiacFlow (periodic cardiac motion).
+  Each derives constraints or priors from physics first, then shows how learning
+  fits within those constraints.
+  KEY INSIGHT: Physics integration is a dominant MICCAI best practice. It
+  differentiates from general-purpose computer vision and grounds work clinically.
+
+PATTERN 2 — EFFICIENCY + EFFECTIVENESS FRAMING
+  9 of 16 papers explicitly frame contribution as better quality + lower cost:
+  MetaSeg: 90% fewer parameters than U-Net, comparable Dice
+  LighTDiff: <50% parameters of DDPM, comparable PSNR
+  UnWaveNet: 1.36× speedup, less memory, superior PSNR/SSIM
+  SurgTPGS: 4-minute training vs 8–26 hours, higher mIoU, 67.5 FPS
+  This framing resonates with clinical deployment constraints.
+
+PATTERN 3 — DATA SCARCITY SOLUTIONS
+  7 of 16 papers address the fundamental MICCAI challenge of limited labeled data:
+  R-Super: uses radiology reports to supplement scarce segmentation masks
+  CardiacFlow: generates synthetic 3D shapes to augment limited WHS data (75% synthetic)
+  ProstNFound: foundation models reduce need for large task-specific datasets
+  MetaAD: self-supervised approach to anomaly detection without normal PET labels
+  MetaSeg: meta-learning enables segmentation without segmentation labels at test time
+  Reverse Imaging: physics-grounded augmentation without target domain data
+  CRL: concept annotations from public dermatology/WBC datasets
+  IMPLICATION: Papers that demonstrate performance with fewer labels or smaller
+  datasets are significantly favored at MICCAI.
+
+PATTERN 4 — MULTI-CENTER / MULTI-DATASET VALIDATION
+  All 16 papers validate on ≥2 datasets or experimental conditions.
+  Strong signal of generalizability — reviewers test this boundary.
+  R-Super: UCSF (internal) + JHH (unseen hospital, external)
+  ProstNFound: 5 medical centers, 693 patients
+  SurgTPGS: CholecSeg8K + EndoVis18 (2 surgical datasets)
+  OsteoOpt: 3 synthetic defect types + 1 real patient with longitudinal CT/MRI
+
+PATTERN 5 — OPEN SOURCE CODE
+  15 of 16 papers (all except MetaAD in the early 2024 batch) commit to
+  open source code. GitHub URLs appear in: abstract, footnote, or acknowledgment.
+  This is increasingly a de facto requirement for top MICCAI recognition.
+
+PATTERN 6 — THE "FIRST" CLAIM
+  6 of 16 papers make an explicit "first" claim:
+  SurgTPGS: "the first text-promptable Gaussian Splatting approach for 3D
+  surgical scene understanding"
+  MF-ElastoNet: "the first fully multifrequency neural network-based inversion
+  method in MRE"
+  R-Super: "our R-Super losses are the first to use radiology reports to
+  directly optimize segmentation in CT"
+  RoCoSDF: first framework for multi-view ultrasound reconstruction without GT
+  Use "first" sparingly and only when provably true. Reviewers are expert.
+
+PATTERN 7 — PATIENT-SPECIFIC VALIDATION
+  OsteoOpt: validates computational predictions against real patient CT at
+  5 days and 1 year post-surgery (Dice coefficient for bone union prediction).
+  Reverse Imaging: validates on real sequences not seen during training.
+  This level of clinical validation is rare and highly rewarded.
+
+PATTERN 8 — INTERPRETABILITY AS CONTRIBUTION
+  CRL makes interpretability the primary contribution (not an add-on).
+  The paper presents both local concept explanations AND global logical rules,
+  validated by clinical alignment (Telangiectasia → malignant skin disease).
+  MICCAI increasingly values interpretable/explainable AI as full contributions.
+
+================================================================================
+SECTION 11: FORMATTING AND STYLE OBSERVATIONS
+================================================================================
+
+PAPER LENGTH:
+  MICCAI format: 8–10 pages (excluding references).
+  All 16 papers use the full 8–10 pages. Under 7 pages = underdeveloped.
+  References do not count toward page limit.
+
+SECTION VARIANTS OBSERVED:
+  Combined sections: "Results and Discussion" (OsteoOpt, Reverse Imaging)
+  Combined sections: "Introduction and Related Works" (UnWaveNet)
+  Both are acceptable if the paper would otherwise be too short.
+
+BOLDING IN TEXT:
+  7 papers bold key terms in method sections (not just results tables):
+  CRL: "The first function g...", "The second function q...",
+       "The third function r...", "The fourth function f..." — sequential
+       enumeration is bolded for readability in dense method description.
+  SurgTPGS: "3D Semantic Feature Learning", "Semantic-Aware Deformation
+       Tracking", "Semantic Region-Aware Optimization" — bolded subsection
+       openers for fast scanning.
+
+FOOTNOTES:
+  Used in 6 papers for: corresponding author markers (★, ⋆⋆), equal
+  contribution (⋆), technical clarifications about loss function implementation
+  (R-Super footnotes 7 and 8 explain deep supervision and organ segmentation).
+
+ACKNOWLEDGMENTS:
+  All 16 papers include acknowledgments of funding.
+  All 16 include "Disclosure of Interests" or "Conflict of Interest" statement.
+
+PAPER NAMING CONVENTION:
+  Strong paper titles follow one of two patterns:
+  Pattern A: "METHOD-NAME: Description of what it does"
+    → RoCoSDF, LighTDiff, ORacle, MetaAD, UnWave-Net, OA-BreaCR,
+      CardiacFlow, SurgTPGS, OsteoOpt, ProstNFound
+  Pattern B: "Verb phrase describing the contribution"
+    → "Fit Pixels, Get Labels", "Learning Segmentation from Radiology Reports",
+      "Reverse Imaging for Wide-spectrum Generalization...",
+      "Learning Concept-Driven Logical Rules..."
+  Both patterns succeed. Pattern A is easier to cite and remember.
+
+================================================================================
+SECTION 12: FINAL SUBMISSION CHECKLIST
+================================================================================
+
+Before submission, confirm each item:
+
+ABSTRACT [✓ = must-have]
+  [✓] Opens with clinical/practical problem (not "deep learning has achieved...")
+  [✓] Your method is named (acronym or title-case)
+  [✓] At least one specific quantitative claim (%, ratio, metric value)
+  [✓] Code availability stated (GitHub URL or "code will be released")
+  [✓] Keywords section with 3–5 terms
+  [✓] 150–230 words total
+
+INTRODUCTION [✓ = must-have]
+  [✓] Para 1: Clinical stakes established (who, what, why it matters)
+  [✓] Para 2: Prior work organized by approach category, not citation dump
+  [✓] Para 3: Specific failure modes named (technical, not "limitations exist")
+  [✓] Para 4: One quotable gap sentence
+  [✓] Para 5: "In this work/paper, we propose [METHOD NAME], a [description]..."
+  [✓] Contributions list: 2–5 items, each with action verb + specific claim
+  [✓] Every contribution is ablatable (testable by removing it)
+
+RELATED WORK [✓ = must-have]
+  [✓] Organized by approach category (not chronologically)
+  [✓] Each category ends with distinguishing sentence
+  [✓] No "to the best of our knowledge"
+  [✓] No "recently" without year
+
+METHOD [✓ = must-have]
+  [✓] Architecture overview figure present, referenced in first paragraph
+  [✓] Figure labels match subsection names exactly
+  [✓] Each component: motivated → described (in that order)
+  [✓] All equations numbered, all variables defined on first use
+  [✓] Training details separated from method description
+  [✓] Ablation components foreshadowed by name
+
+EXPERIMENTS — QUANTITATIVE [✓ = must-have]
+  [✓] ≥2 metric types (quality + efficiency OR quality + clinical)
+  [✓] ≥2 datasets or experimental conditions
+  [✓] Statistical significance (p-value or mean ± std)
+  [✓] Improvements stated as percentages vs. strongest baseline
+  [✓] Simple baseline + prior SOTA + task-specific baselines all included
+  [✓] Best result bolded, second underlined
+  [✓] Ablation table maps 1:1 to contributions
+
+EXPERIMENTS — QUALITATIVE [✓ = must-have]
+  [✓] Grid: input / competing methods / proposed method / GT (when available)
+  [✓] Quantitative overlay (PSNR values, error heatmaps, or contours)
+  [✓] At least 1 challenging case shown
+  [✓] Figure captions are self-contained (no need to read surrounding text)
+
+CONCLUSION [✓ = must-have]
+  [✓] 80–160 words
+  [✓] Core contribution restated in different words from abstract
+  [✓] Specific number cited
+  [✓] Future work concrete (not "we will explore")
+  [✓] Clinical impact stated
+  [✓] No new results introduced
+
+GENERAL [✓ = must-have]
+  [✓] Code/data availability committed (GitHub URL or statement)
+  [✓] Funding acknowledgment included
+  [✓] Disclosure of interests included
+  [✓] Limitations acknowledged (Discussion or Conclusion)
+  [✓] Multi-center or multi-dataset validation
+  [✓] Open-source code link present
+
+================================================================================
+END OF REPORT
+================================================================================
+Report generated: 2026-05-07
+Based on: 16 MICCAI 2024–2025 award-winning papers (read in full)

@@ -1,0 +1,12 @@
+Skill,File,What It Does
+Abstract Writer,miccai-abstract.md,Rewrites or critiques abstracts using a 7-sentence template; catches missing method names, vague claims, and banned opening phrases
+Introduction Builder,miccai-introduction.md,Structures introductions into a 6-paragraph arc; fixes citation dumps and weak contribution bullets
+Contribution Sharpener,miccai-contributions.md,Applies a 3-question test to each bullet (named component? specific claim? ablatable?) and rewrites weak ones
+Related Work Organizer,miccai-related-work.md,Reorganizes chronological citation lists into approach categories each ending with a distinguishing sentence
+Method Section Checker,miccai-method.md,Audits for missing architecture figure reference, unmotivated components, unnumbered equations, and naming inconsistencies
+Quantitative Results Auditor,miccai-quantitative-results.md,Checks for multiple metric types, appropriate baselines, statistical significance, multi-dataset validation, and improvement percentages
+Qualitative Results Designer,miccai-qualitative-results.md,Designs the comparison figure grid, selects cases, adds error overlays, and writes self-contained captions
+Ablation Study Designer,miccai-ablation.md,Enforces 1:1 mapping between contribution bullets and ablation rows; adds design-choice sweeps and ablation visualizations
+Conclusion Polisher,miccai-conclusion.md,Cuts to 80-160 words; removes "we believe/hope", adds specific numbers, and closes with clinical impact
+Consistency Audit,miccai-consistency-audit.md,Runs 5 cross-section checks for naming drift, missing ablation rows, abstract claims not in tables, and gap-to-method mismatches
+Paper Type Patterns,miccai-paper-type-patterns.md,Applies tailored checklists for 7 paper types: efficiency, domain adaptation, dataset, foundation model, physics-driven, interpretability, surgical

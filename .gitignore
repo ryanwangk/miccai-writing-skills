@@ -1,0 +1,14 @@
+# Copyrighted PDFs — not redistributable
+papers/
+
+# Redundant old versions
+old/
+old_skills/
+/skills/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Claude internal
+.claude/projects/
